@@ -1,0 +1,58 @@
+Issue #336 convergence measurements
+ARM64, Python 3.12.3, OPENBLAS_NUM_THREADS=1, MPLBACKEND=Agg, numpy.random.seed(0).
+nfev counts both calls when the same rectangle is retried. The terminal status is reported.
+Lower-bound counts use a 10 micrometre tolerance and count each fit once.
+
+Upstream main bf79ba3 — NumPy 1.26.4 / SciPy 1.11.4
+Input SHA-256: 11ff1d1f52575d4d0c4899f0100fc7e8587e0e2a4bdd3e8780605ca4eb5e386d
+Run 1: statuses {1: 528, 2: 70, 3: 2, 4: 3}, failed 0/603 (0 at size floor), mean nfev 14.396352, max nfev 294, retried 0, within 1e-05 m of a size lower bound 26, mean point RMSE 0.104335478 m
+Run 2: statuses {1: 528, 2: 70, 3: 2, 4: 3}, failed 0/603 (0 at size floor), mean nfev 14.396352, max nfev 294, retried 0, within 1e-05 m of a size lower bound 26, mean point RMSE 0.104335478 m
+Run 3: statuses {1: 528, 2: 70, 3: 2, 4: 3}, failed 0/603 (0 at size floor), mean nfev 14.396352, max nfev 294, retried 0, within 1e-05 m of a size lower bound 26, mean point RMSE 0.104335478 m
+Run 4: statuses {1: 528, 2: 70, 3: 2, 4: 3}, failed 0/603 (0 at size floor), mean nfev 14.396352, max nfev 294, retried 0, within 1e-05 m of a size lower bound 26, mean point RMSE 0.104335478 m
+All 6 process pairs: 0/603 distinct fits differ, max corner shift 0 m
+One-ULP fits: statuses {1: 544, 2: 50, 3: 3, 4: 6}, failed 0/603 (0 at size floor), mean nfev 14.376451, max nfev 294, retried 0, within 1e-05 m of a size lower bound 28, mean point RMSE 0.104059516 m
+One ULP: 362/603 shifts > 1 mm, max 0.576306341 m (fit 545)
+
+PR before review ebe4f6d — NumPy 1.26.4 / SciPy 1.11.4
+Input SHA-256: 11ff1d1f52575d4d0c4899f0100fc7e8587e0e2a4bdd3e8780605ca4eb5e386d
+Run 1: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 2: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 3: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 4: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 5: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 6: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 7: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+Run 8: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.729685, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+All 28 process pairs: 0/603 distinct fits differ, max corner shift 0 m
+One-ULP fits: statuses {0: 17, 1: 499, 2: 87}, failed 17/603 (13 at size floor), mean nfev 41.356551, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856951 m
+One ULP: 0/603 shifts > 1 mm, max 0.000682408322 m (fit 254)
+
+Local revision — NumPy 1.26.4 / SciPy 1.11.4
+Input SHA-256: 11ff1d1f52575d4d0c4899f0100fc7e8587e0e2a4bdd3e8780605ca4eb5e386d
+Run 1: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 2: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 3: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 4: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 5: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 6: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 7: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+Run 8: statuses {1: 499, 2: 97, 3: 4, 4: 3}, failed 0/603 (0 at size floor), mean nfev 24.936982, max nfev 420, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856723 m
+All 28 process pairs: 0/603 distinct fits differ, max corner shift 0 m
+One-ULP fits: statuses {1: 499, 2: 97, 3: 3, 4: 4}, failed 0/603 (0 at size floor), mean nfev 24.815920, max nfev 360, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856742 m
+One ULP: 0/603 shifts > 1 mm, max 0.000122473183 m (fit 389)
+
+PR before review ebe4f6d — NumPy 2.5.5 / SciPy 1.18.1
+Input SHA-256: 11ff1d1f52575d4d0c4899f0100fc7e8587e0e2a4bdd3e8780605ca4eb5e386d
+Run 1: statuses {0: 17, 1: 498, 2: 88}, failed 17/603 (13 at size floor), mean nfev 41.416252, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856925 m
+Run 2: statuses {0: 17, 1: 498, 2: 88}, failed 17/603 (13 at size floor), mean nfev 41.416252, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856925 m
+All 1 process pairs: 0/603 distinct fits differ, max corner shift 0 m
+One-ULP fits: statuses {0: 17, 1: 498, 2: 88}, failed 17/603 (13 at size floor), mean nfev 41.512438, max nfev 500, retried 0, within 1e-05 m of a size lower bound 88, mean point RMSE 0.104856921 m
+One ULP: 0/603 shifts > 1 mm, max 0.000188587292 m (fit 144)
+
+Local revision — NumPy 2.5.5 / SciPy 1.18.1
+Input SHA-256: 11ff1d1f52575d4d0c4899f0100fc7e8587e0e2a4bdd3e8780605ca4eb5e386d
+Run 1: statuses {1: 498, 2: 98, 3: 3, 4: 4}, failed 0/603 (0 at size floor), mean nfev 25.167496, max nfev 548, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856690 m
+Run 2: statuses {1: 498, 2: 98, 3: 3, 4: 4}, failed 0/603 (0 at size floor), mean nfev 25.167496, max nfev 548, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856690 m
+All 1 process pairs: 0/603 distinct fits differ, max corner shift 0 m
+One-ULP fits: statuses {1: 498, 2: 98, 3: 3, 4: 4}, failed 0/603 (0 at size floor), mean nfev 24.650083, max nfev 360, retried 55, within 1e-05 m of a size lower bound 101, mean point RMSE 0.104856739 m
+One ULP: 0/603 shifts > 1 mm, max 0.00045138903 m (fit 389)
